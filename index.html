@@ -1,0 +1,2739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real Estate Marketplace App — Complete Project Blueprint</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a3c5e;
+            --secondary: #2e7d32;
+            --accent: #e65100;
+            --gold: #f9a825;
+            --light-bg: #f5f7fa;
+            --card-bg: #ffffff;
+            --text-dark: #1a1a2e;
+            --text-mid: #37474f;
+            --text-light: #78909c;
+            --border: #e0e6ed;
+            --gradient-1: linear-gradient(135deg, #1a3c5e 0%, #0d47a1 100%);
+            --gradient-2: linear-gradient(135deg, #2e7d32 0%, #1b5e20 100%);
+            --gradient-3: linear-gradient(135deg, #e65100 0%, #bf360c 100%);
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(26, 60, 94, 0.97);
+            backdrop-filter: blur(10px);
+            padding: 0 20px;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        .nav-logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 4px;
+            list-style: none;
+            overflow-x: auto;
+        }
+
+        .nav-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 0.75rem;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+            background: rgba(255,255,255,0.15);
+        }
+
+        /* HERO */
+        .hero {
+            background: var(--gradient-1);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at center, rgba(255,255,255,0.05) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.7; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(249, 168, 37, 0.2);
+            border: 1px solid rgba(249, 168, 37, 0.5);
+            color: var(--gold);
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 800;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: rgba(255,255,255,0.8);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-num {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .hero-stat-label {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.7);
+            margin-top: 4px;
+        }
+
+        .hero-tags {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .hero-tag {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            color: rgba(255,255,255,0.9);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+        }
+
+        /* SECTION WRAPPER */
+        .section {
+            padding: 80px 20px;
+        }
+
+        .section-alt {
+            background: #fff;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* CARDS */
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+
+        /* USER ROLES */
+        .role-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid;
+            transition: all 0.3s;
+        }
+
+        .role-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+        .role-card.buyer { border-color: #1976d2; }
+        .role-card.owner { border-color: #2e7d32; }
+        .role-card.broker { border-color: #e65100; }
+        .role-card.firm { border-color: #7b1fa2; }
+        .role-card.service { border-color: #f9a825; }
+        .role-card.admin { border-color: #c62828; }
+
+        .role-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 16px;
+        }
+
+        .role-card.buyer .role-icon { background: #e3f2fd; }
+        .role-card.owner .role-icon { background: #e8f5e9; }
+        .role-card.broker .role-icon { background: #fff3e0; }
+        .role-card.firm .role-icon { background: #f3e5f5; }
+        .role-card.service .role-icon { background: #fffde7; }
+        .role-card.admin .role-icon { background: #ffebee; }
+
+        .role-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .role-card p {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            margin-bottom: 16px;
+        }
+
+        .role-features {
+            list-style: none;
+        }
+
+        .role-features li {
+            font-size: 0.82rem;
+            color: var(--text-mid);
+            padding: 4px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .role-features li::before {
+            content: '✓';
+            color: #2e7d32;
+            font-weight: 700;
+            font-size: 0.75rem;
+        }
+
+        /* PROPERTY TYPES */
+        .prop-type-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 16px;
+        }
+
+        .prop-type-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 24px 16px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .prop-type-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .prop-type-icon {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .prop-type-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .prop-type-sub {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        /* MODULE CARDS */
+        .module-card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .module-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+
+        .module-header {
+            padding: 24px 28px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .module-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            color: #fff;
+        }
+
+        .module-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .module-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+
+        .module-body {
+            padding: 0 28px 24px;
+        }
+
+        .feature-list {
+            list-style: none;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            font-size: 0.875rem;
+            color: var(--text-mid);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .feature-list li:last-child { border-bottom: none; }
+
+        .feature-list li::before {
+            content: '→';
+            color: var(--accent);
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        /* FLOW STEPS */
+        .flow-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .flow-step {
+            display: flex;
+            gap: 20px;
+            position: relative;
+        }
+
+        .flow-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 44px;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .flow-step-num {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            z-index: 1;
+        }
+
+        .flow-step-content {
+            padding: 8px 0 28px;
+            flex: 1;
+        }
+
+        .flow-step-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .flow-step-desc {
+            font-size: 0.82rem;
+            color: var(--text-light);
+        }
+
+        /* TECH STACK */
+        .tech-category {
+            margin-bottom: 32px;
+        }
+
+        .tech-category-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tech-tag {
+            background: var(--light-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-mid);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .tech-tag:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        .tech-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        /* REVENUE CARDS */
+        .revenue-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid;
+            transition: all 0.3s;
+        }
+
+        .revenue-card:hover { transform: translateX(4px); }
+
+        .revenue-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .revenue-card p {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .revenue-amount {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+
+        /* PHASE TIMELINE */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -34px;
+            top: 4px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 3px var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 700;
+        }
+
+        .timeline-phase {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .timeline-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .timeline-duration {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 14px;
+        }
+
+        .timeline-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .timeline-feature {
+            background: var(--light-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 4px 12px;
+            font-size: 0.78rem;
+            color: var(--text-mid);
+        }
+
+        /* PRICING PLANS */
+        .pricing-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 32px 28px;
+            box-shadow: var(--shadow);
+            border: 2px solid var(--border);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+            transform: scale(1.03);
+        }
+
+        .pricing-card.featured::before {
+            content: 'Most Popular';
+            position: absolute;
+            top: 16px;
+            right: -28px;
+            background: var(--primary);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 36px;
+            transform: rotate(45deg);
+            letter-spacing: 1px;
+        }
+
+        .pricing-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+        .pricing-card.featured:hover { transform: scale(1.03) translateY(-4px); }
+
+        .pricing-plan-name {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .pricing-amount {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .pricing-period {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 28px;
+        }
+
+        .pricing-features li {
+            padding: 7px 0;
+            font-size: 0.85rem;
+            color: var(--text-mid);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pricing-features li:last-child { border-bottom: none; }
+        .pricing-features li.yes::before { content: '✓'; color: #2e7d32; font-weight: 700; }
+        .pricing-features li.no::before { content: '✗'; color: #c62828; font-weight: 700; }
+        .pricing-features li.no { opacity: 0.5; }
+
+        .btn {
+            display: block;
+            text-align: center;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: #fff;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        /* COMPARISON TABLE */
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .compare-table th {
+            padding: 16px 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .compare-table th:first-child { text-align: left; }
+
+        .compare-table th.our-col {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .compare-table th:not(.our-col) {
+            background: var(--light-bg);
+            color: var(--text-mid);
+        }
+
+        .compare-table td {
+            padding: 14px 20px;
+            text-align: center;
+            font-size: 0.85rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .compare-table td:first-child {
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .compare-table tr:last-child td { border-bottom: none; }
+        .compare-table tr:hover td { background: var(--light-bg); }
+
+        .compare-table td.our-col {
+            background: rgba(26, 60, 94, 0.05);
+            font-weight: 700;
+        }
+
+        .check-yes { color: #2e7d32; font-size: 1.1rem; }
+        .check-no { color: #c62828; font-size: 1.1rem; }
+
+        /* DB SCHEMA */
+        .schema-card {
+            background: #1a1a2e;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .schema-header {
+            background: rgba(255,255,255,0.05);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .schema-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .schema-table-name {
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-left: 4px;
+        }
+
+        .schema-body {
+            padding: 20px 24px;
+        }
+
+        .schema-field {
+            display: flex;
+            gap: 12px;
+            align-items: baseline;
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .schema-field:last-child { border-bottom: none; }
+
+        .schema-field-name {
+            color: #81d4fa;
+            font-size: 0.82rem;
+            font-family: 'Courier New', monospace;
+            font-weight: 600;
+            min-width: 180px;
+        }
+
+        .schema-field-type {
+            color: #a5d6a7;
+            font-size: 0.75rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .schema-field-note {
+            color: #ffcc02;
+            font-size: 0.72rem;
+            font-family: 'Courier New', monospace;
+            opacity: 0.7;
+        }
+
+        /* RISK TABLE */
+        .risk-item {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px 24px;
+            box-shadow: var(--shadow);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .risk-level {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .risk-high { background: #ffebee; color: #c62828; }
+        .risk-medium { background: #fff3e0; color: #e65100; }
+        .risk-low { background: #e8f5e9; color: #2e7d32; }
+
+        .risk-content h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 4px;
+        }
+
+        .risk-content p {
+            font-size: 0.82rem;
+            color: var(--text-light);
+        }
+
+        /* COMPLIANCE */
+        .compliance-item {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary);
+        }
+
+        .compliance-item h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .compliance-item p {
+            font-size: 0.82rem;
+            color: var(--text-light);
+        }
+
+        /* SUMMARY TABLE */
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .summary-table tr:nth-child(even) { background: var(--light-bg); }
+
+        .summary-table td {
+            padding: 16px 24px;
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .summary-table tr:last-child td { border-bottom: none; }
+
+        .summary-table td:first-child {
+            font-weight: 700;
+            color: var(--text-light);
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            width: 35%;
+        }
+
+        .summary-table td:last-child {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        /* VISION SECTION */
+        .vision-section {
+            background: var(--gradient-1);
+            color: #fff;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .vision-section h2 {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 24px;
+        }
+
+        .vision-section p {
+            font-size: 1.1rem;
+            opacity: 0.85;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .vision-steps {
+            display: flex;
+            gap: 0;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .vision-step {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .vision-step-box {
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 12px;
+            padding: 14px 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .vision-arrow {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin: 0 4px;
+        }
+
+        /* FUTURE FEATURES */
+        .future-card {
+            background: linear-gradient(135deg, #fff 0%, #f5f7fa 100%);
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            transition: all 0.3s;
+        }
+
+        .future-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+
+        .future-icon {
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .future-card h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .future-card p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #0d1b2a;
+            color: rgba(255,255,255,0.6);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        footer h3 {
+            color: #fff;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+        }
+
+        /* BADGES */
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 700;
+        }
+
+        .badge-blue { background: #e3f2fd; color: #1976d2; }
+        .badge-green { background: #e8f5e9; color: #2e7d32; }
+        .badge-orange { background: #fff3e0; color: #e65100; }
+        .badge-gold { background: #fffde7; color: #f57f17; }
+
+        /* SCROLL TO TOP */
+        .scroll-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 44px;
+            height: 44px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(26,60,94,0.4);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .scroll-top:hover { background: #0d47a1; transform: translateY(-3px); }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-stats { gap: 24px; }
+            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+            .pricing-card.featured { transform: scale(1); }
+            .vision-steps { flex-direction: column; align-items: center; }
+            .vision-arrow { transform: rotate(90deg); }
+            .compare-table { font-size: 0.75rem; }
+            .compare-table th, .compare-table td { padding: 10px 12px; }
+        }
+
+        /* DIVIDER */
+        .divider {
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary), var(--accent));
+            border: none;
+            margin: 0;
+        }
+
+        /* INFO BOX */
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd, #e8eaf6);
+            border: 1px solid #90caf9;
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin-bottom: 32px;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .info-box-icon { font-size: 1.4rem; flex-shrink: 0; }
+        .info-box-text { font-size: 0.88rem; color: var(--text-mid); line-height: 1.6; }
+        .info-box-text strong { color: var(--primary); }
+    </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+    <div class="nav-inner">
+        <div class="nav-logo">🏠 <span>PropEco</span> Platform</div>
+        <ul class="nav-links">
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#users">Users</a></li>
+            <li><a href="#properties">Properties</a></li>
+            <li><a href="#modules">Modules</a></li>
+            <li><a href="#techstack">Tech Stack</a></li>
+            <li><a href="#database">Database</a></li>
+            <li><a href="#business">Business Model</a></li>
+            <li><a href="#roadmap">Roadmap</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#comparison">Comparison</a></li>
+            <li><a href="#risks">Risks</a></li>
+            <li><a href="#future">Future</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="overview">
+    <div class="hero-content">
+        <div class="hero-badge">🏆 Complete Product Blueprint</div>
+        <h1>Real Estate <span>Marketplace</span><br>App Platform</h1>
+        <p>A complete property ecosystem where customers can find, verify, finance, design, construct, and manage properties — all from one unified platform.</p>
+
+        <div class="hero-tags">
+            <span class="hero-tag">🏠 Buy & Sell</span>
+            <span class="hero-tag">⚖️ Legal Services</span>
+            <span class="hero-tag">🏦 Home Loans</span>
+            <span class="hero-tag">🎨 Interior Design</span>
+            <span class="hero-tag">🧿 Vastu</span>
+            <span class="hero-tag">🏗️ Architecture</span>
+            <span class="hero-tag">📊 Admin Dashboard</span>
+        </div>
+
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <div class="hero-stat-num">9+</div>
+                <div class="hero-stat-label">Property Types</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">8</div>
+                <div class="hero-stat-label">Core Modules</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">6</div>
+                <div class="hero-stat-label">User Roles</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">8+</div>
+                <div class="hero-stat-label">Revenue Streams</div>
+            </div>
+            <div class="hero-stat">
+                <div class="hero-stat-num">18mo</div>
+                <div class="hero-stat-label">Full Build Timeline</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<hr class="divider">
+
+<!-- PLATFORM ARCHITECTURE OVERVIEW -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Architecture</div>
+            <h2 class="section-title">Platform Architecture Overview</h2>
+            <p class="section-subtitle">A layered platform connecting buyers, sellers, service providers, and administrators</p>
+        </div>
+
+        <div class="info-box">
+            <div class="info-box-icon">💡</div>
+            <div class="info-box-text">
+                <strong>Vision:</strong> This is not just a listing app. Think of it as the intersection of
+                <strong>MagicBricks + NoBroker + LegalDesk + Home Loan Platform + Urban Company</strong> — all unified into one seamless property ecosystem.
+            </div>
+        </div>
+
+        <div class="grid-3">
+            <div class="card" style="border-top: 4px solid #1976d2;">
+                <h3 style="color:#1976d2; margin-bottom:12px;">🖥️ Customer Touchpoints</h3>
+                <ul class="feature-list">
+                    <li>Mobile App — iOS & Android</li>
+                    <li>Web Platform — SEO Optimized</li>
+                    <li>Progressive Web App (PWA)</li>
+                    <li>Admin Web Portal</li>
+                </ul>
+            </div>
+            <div class="card" style="border-top: 4px solid #2e7d32;">
+                <h3 style="color:#2e7d32; margin-bottom:12px;">⚙️ Core Platform</h3>
+                <ul class="feature-list">
+                    <li>Property Marketplace Engine</li>
+                    <li>Lead Management System</li>
+                    <li>Service Marketplace</li>
+                    <li>Verification Engine</li>
+                </ul>
+            </div>
+            <div class="card" style="border-top: 4px solid #e65100;">
+                <h3 style="color:#e65100; margin-bottom:12px;">🏗️ Infrastructure Layer</h3>
+                <ul class="feature-list">
+                    <li>Cloud Hosting (AWS/GCP)</li>
+                    <li>CDN for Media Delivery</li>
+                    <li>Maps & Geolocation</li>
+                    <li>Payment Gateway</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- USER ROLES -->
+<section class="section" id="users">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">User Roles</div>
+            <h2 class="section-title">Platform Users & Roles</h2>
+            <p class="section-subtitle">Six distinct user types each with specific permissions, dashboards, and capabilities</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="role-card buyer">
+                <div class="role-icon">🔍</div>
+                <h3>Buyers & Renters</h3>
+                <p>Users looking to purchase or rent properties across all categories</p>
+                <ul class="role-features">
+                    <li>Search and filter properties</li>
+                    <li>View property details & media</li>
+                    <li>Contact owners directly</li>
+                    <li>Request callback or site visit</li>
+                    <li>Save and shortlist properties</li>
+                    <li>Book legal & loan services</li>
+                    <li>Write reviews & ratings</li>
+                </ul>
+            </div>
+            <div class="role-card owner">
+                <div class="role-icon">🏠</div>
+                <h3>Individual Owners</h3>
+                <p>Property owners who want to sell or rent their own properties directly</p>
+                <ul class="role-features">
+                    <li>List own properties (limited)</li>
+                    <li>Get owner verified badge</li>
+                    <li>Manage incoming leads</li>
+                    <li>Book site visits</li>
+                    <li>Access lead dashboard</li>
+                    <li>Upload property documents</li>
+                    <li>Boost listing visibility</li>
+                </ul>
+            </div>
+            <div class="role-card broker">
+                <div class="role-icon">👔</div>
+                <h3>Brokers & Agents</h3>
+                <p>Licensed real estate professionals managing multiple client properties</p>
+                <ul class="role-features">
+                    <li>List multiple properties</li>
+                    <li>Subscription plan access</li>
+                    <li>Full CRM lead dashboard</li>
+                    <li>RERA registration display</li>
+                    <li>Team member access</li>
+                    <li>Advanced analytics</li>
+                    <li>Priority support</li>
+                </ul>
+            </div>
+            <div class="role-card firm">
+                <div class="role-icon">🏢</div>
+                <h3>Real Estate Firms & Builders</h3>
+                <p>Registered companies with project-level listings and branding</p>
+                <ul class="role-features">
+                    <li>Company profile page</li>
+                    <li>Unlimited project listings</li>
+                    <li>Bulk CSV upload</li>
+                    <li>Team member management</li>
+                    <li>Featured banner ads</li>
+                    <li>Enterprise analytics</li>
+                    <li>API access</li>
+                </ul>
+            </div>
+            <div class="role-card service">
+                <div class="role-icon">🛠️</div>
+                <h3>Service Providers</h3>
+                <p>Legal, Vastu, Interior Design, Architecture & Loan professionals</p>
+                <ul class="role-features">
+                    <li>Professional profile</li>
+                    <li>Portfolio showcase</li>
+                    <li>Booking management</li>
+                    <li>Client communication</li>
+                    <li>Earnings dashboard</li>
+                    <li>Review management</li>
+                    <li>Document upload/share</li>
+                </ul>
+            </div>
+            <div class="role-card admin">
+                <div class="role-icon">⚙️</div>
+                <h3>Platform Admin</h3>
+                <p>Internal team with full platform control and management access</p>
+                <ul class="role-features">
+                    <li>User management & KYC</li>
+                    <li>Property approval queue</li>
+                    <li>Verification management</li>
+                    <li>Revenue & analytics</li>
+                    <li>Dispute resolution</li>
+                    <li>Content management</li>
+                    <li>Service provider approval</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROPERTY TYPES -->
+<section class="section section-alt" id="properties">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Property Types</div>
+            <h2 class="section-title">Supported Property Categories</h2>
+            <p class="section-subtitle">Supporting the widest range of property types including agricultural and farm land — a key differentiator</p>
+        </div>
+
+        <div class="prop-type-grid">
+            <div class="prop-type-card">
+                <span class="prop-type-icon">🏠</span>
+                <div class="prop-type-name">Houses</div>
+                <div class="prop-type-sub">Independent / Villa</div>
+            </div>
+            <div class="prop-type-card">
+                <span class="prop-type-icon">🏢</span>
+                <div class="prop-type-name">Apartments</div>
+                <div class="prop-type-sub">Flats / High-rise</div>
+            </div>
+            <div class="prop-type-card">
+                <span class="prop-type-icon">🌴</span>
+                <div class="prop-type-name">Villas</div>
+                <div class="prop-type-sub">Luxury / Gated</div>
+            </div>
+            <div class="prop-type-card">
+                <span class="prop-type-icon">🌾</span>
+                <div class="prop-type-name">Agricultural Land</div>
+                <div class="prop-type-sub">Patta / Ryot</div>
+            </div>
+            <div class="prop-type-card">
+                <span class="prop-type-icon">🚜</span>
+                <div class="prop-type-name">Farm Land</div>
+                <div class="prop-type-sub">With / Without Bore</div>
+            </div>
+            <div class="prop-type-card">
+                <span class="prop-type-icon">📐</span>
+                <div class="prop-type-name">Open Plots</div>
+                <div class="prop-type-sub">DTCP / NA Plots</div>
+            </div>
+            <div class="prop-type-card">
+                <span class="prop-type-icon">🏪</span>
+                <div class="prop-type-name">Commercial Shops</div>
+                <div class="prop-type-sub">Retail / Mall</div>
+            </div>
+            <div class="prop-type-card">
+                <span class="prop-type-icon">💼</span>
+                <div class="prop-type-name">Office Spaces</div>
+                <div class="prop-type-sub">Co-work / Dedicated</div>
+            </div>
+            <div class="prop-type-card">
+                <span class="prop-type-icon">🏭</span>
+                <div class="prop-type-name">Warehouses</div>
+                <div class="prop-type-sub">Industrial / Storage</div>
+            </div>
+            <div class="prop-type-card">
+                <span class="prop-type-icon">🏗️</span>
+                <div class="prop-type-name">Under Construction</div>
+                <div class="prop-type-sub">New Projects</div>
+            </div>
+            <div class="prop-type-card">
+                <span class="prop-type-icon">🏨</span>
+                <div class="prop-type-name">Showrooms</div>
+                <div class="prop-type-sub">Ground Floor / Corner</div>
+            </div>
+            <div class="prop-type-card">
+                <span class="prop-type-icon">🔧</span>
+                <div class="prop-type-name">Industrial Sheds</div>
+                <div class="prop-type-sub">MSME / Factory</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MODULES -->
+<section class="section" id="modules">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Platform Modules</div>
+            <h2 class="section-title">Core Feature Modules</h2>
+            <p class="section-subtitle">Eight comprehensive modules covering every aspect of the property journey</p>
+        </div>
+
+        <div class="grid-2">
+
+            <!-- MODULE 1: Property Marketplace -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon" style="background: linear-gradient(135deg,#1a3c5e,#0d47a1);">🏠</div>
+                    <div>
+                        <div class="module-title">Property Marketplace</div>
+                        <div class="module-subtitle">Core listing, search & discovery engine</div>
+                    </div>
+                </div>
+                <div class="module-body">
+                    <ul class="feature-list">
+                        <li>Multi-step property listing with photo/video/floor plan upload</li>
+                        <li>Advanced search with 15+ filter options</li>
+                        <li>Map view with clustering and nearby places</li>
+                        <li>Property detail page with all info & owner contact</li>
+                        <li>Property comparison tool (up to 3 properties)</li>
+                        <li>Shortlist / Save to wishlist functionality</li>
+                        <li>Request Callback, WhatsApp, Direct Call options</li>
+                        <li>Recently viewed & recommended properties</li>
+                        <li>Listing boost & featured placement option</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- MODULE 2: Lead Management -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon" style="background: linear-gradient(135deg,#2e7d32,#1b5e20);">📊</div>
+                    <div>
+                        <div class="module-title">Lead Management System</div>
+                        <div class="module-subtitle">Full CRM for owners, brokers & firms</div>
+                    </div>
+                </div>
+                <div class="module-body">
+                    <ul class="feature-list">
+                        <li>Lead capture via Call / Callback / Visit / Message</li>
+                        <li>Lead dashboard with status tracking</li>
+                        <li>Lead statuses: New → Contacted → Visit → Negotiation → Closed</li>
+                        <li>Site visit booking with slot management</li>
+                        <li>Follow-up reminders and notes per lead</li>
+                        <li>Push/SMS notification for every new lead</li>
+                        <li>Lead analytics — source, conversion, response time</li>
+                        <li>Export leads to CSV / Excel</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- MODULE 3: Verification -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon" style="background: linear-gradient(135deg,#f9a825,#f57f17);">✅</div>
+                    <div>
+                        <div class="module-title">Verification System</div>
+                        <div class="module-subtitle">Trust & safety infrastructure</div>
+                    </div>
+                </div>
+                <div class="module-body">
+                    <ul class="feature-list">
+                        <li>3-level property verification (Listing → Document → Field)</li>
+                        <li>Owner KYC via Aadhaar + PAN verification</li>
+                        <li>Verified Property badge and Verified Owner badge</li>
+                        <li>Admin approval workflow for all listings</li>
+                        <li>Duplicate listing detection with AI photo matching</li>
+                        <li>Fake listing report by users</li>
+                        <li>3-strike suspension system for fraudulent accounts</li>
+                        <li>Phone number masking for privacy</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- MODULE 4: Legal Services -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon" style="background: linear-gradient(135deg,#7b1fa2,#4a148c);">⚖️</div>
+                    <div>
+                        <div class="module-title">Legal Services</div>
+                        <div class="module-subtitle">Property documentation & legal assistance</div>
+                    </div>
+                </div>
+                <div class="module-body">
+                    <ul class="feature-list">
+                        <li>Property document verification by empanelled lawyers</li>
+                        <li>Title & ownership history search (30-year history)</li>
+                        <li>Sale agreement drafting and review</li>
+                        <li>Encumbrance certificate (EC) check</li>
+                        <li>Registration assistance & stamp duty calculator</li>
+                        <li>Legal video consultation (30/60 min slots)</li>
+                        <li>Document status tracking dashboard</li>
+                        <li>Digital report delivery within 48 hours</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- MODULE 5: Home Loan -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon" style="background: linear-gradient(135deg,#00796b,#004d40);">🏦</div>
+                    <div>
+                        <div class="module-title">Home Loan Assistance</div>
+                        <div class="module-subtitle">Loan discovery, eligibility & processing</div>
+                    </div>
+                </div>
+                <div class="module-body">
+                    <ul class="feature-list">
+                        <li>Instant loan eligibility calculator</li>
+                        <li>EMI calculator with adjustable tenure & rate</li>
+                        <li>Multi-bank loan offer comparison</li>
+                        <li>Partner banks & NBFC integrations</li>
+                        <li>Document checklist & in-app upload</li>
+                        <li>Application status tracking (Applied → Approved → Disbursed)</li>
+                        <li>Dedicated loan agent assignment</li>
+                        <li>DSA commission model — revenue for platform</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- MODULE 6: Interior Design -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon" style="background: linear-gradient(135deg,#e91e63,#880e4f);">🎨</div>
+                    <div>
+                        <div class="module-title">Interior Design Services</div>
+                        <div class="module-subtitle">Designer marketplace & consultation</div>
+                    </div>
+                </div>
+                <div class="module-body">
+                    <ul class="feature-list">
+                        <li>Designer profiles with portfolio showcase</li>
+                        <li>Style-based filtering (Modern / Traditional / Luxury)</li>
+                        <li>Full home and room-wise design packages</li>
+                        <li>Modular kitchen & wardrobe consultation</li>
+                        <li>Online & home visit consultation booking</li>
+                        <li>Design proposal submission & approval flow</li>
+                        <li>Project execution tracking</li>
+                        <li>Rating, review & after-project support</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- MODULE 7: Vastu -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon" style="background: linear-gradient(135deg,#ff6f00,#e65100);">🧿</div>
+                    <div>
+                        <div class="module-title">Vastu Services</div>
+                        <div class="module-subtitle">Residential & commercial Vastu consultation</div>
+                    </div>
+                </div>
+                <div class="module-body">
+                    <ul class="feature-list">
+                        <li>Residential plot & house Vastu analysis</li>
+                        <li>Commercial & office Vastu consultation</li>
+                        <li>Upload floor plan → get online Vastu report</li>
+                        <li>Video consultation with certified Vastu experts</li>
+                        <li>On-site expert visit option</li>
+                        <li>Expert profiles with experience & ratings</li>
+                        <li>Flat / villa / plot direction analysis</li>
+                        <li>Multiple language support for consultations</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- MODULE 8: Architecture -->
+            <div class="module-card">
+                <div class="module-header">
+                    <div class="module-icon" style="background: linear-gradient(135deg,#455a64,#263238);">🏗️</div>
+                    <div>
+                        <div class="module-title">Architecture & Construction</div>
+                        <div class="module-subtitle">Design, planning & construction services</div>
+                    </div>
+                </div>
+                <div class="module-body">
+                    <ul class="feature-list">
+                        <li>2D floor plan & layout design</li>
+                        <li>2D & 3D elevation design with walkthrough</li>
+                        <li>Structural planning & consultation</li>
+                        <li>Construction cost estimator tool</li>
+                        <li>Architect & firm marketplace with portfolios</li>
+                        <li>Package-based pricing (per sqft or fixed)</li>
+                        <li>Construction stage tracking</li>
+                        <li>Material cost estimation (future)</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Admin Panel</div>
+            <h2 class="section-title">Admin Dashboard Modules</h2>
+            <p class="section-subtitle">Complete platform control with user management, approvals, analytics, and finance tracking</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="card">
+                <div style="font-size:1.8rem; margin-bottom:12px;">👥</div>
+                <h3 style="margin-bottom:8px; color:var(--primary);">User Management</h3>
+                <ul class="feature-list">
+                    <li>View, edit, ban user accounts</li>
+                    <li>Role assignment & changes</li>
+                    <li>KYC document approval</li>
+                    <li>Verification badge management</li>
+                    <li>Broker & builder approval</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div style="font-size:1.8rem; margin-bottom:12px;">🏠</div>
+                <h3 style="margin-bottom:8px; color:var(--primary);">Property Approval</h3>
+                <ul class="feature-list">
+                    <li>Pending listings review queue</li>
+                    <li>Approve, reject, or edit listings</li>
+                    <li>Verification badge assignment</li>
+                    <li>Duplicate detection alerts</li>
+                    <li>Reported listings review</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div style="font-size:1.8rem; margin-bottom:12px;">📈</div>
+                <h3 style="margin-bottom:8px; color:var(--primary);">Analytics & Reports</h3>
+                <ul class="feature-list">
+                    <li>User growth & registration charts</li>
+                    <li>Listing statistics by city/type</li>
+                    <li>Lead volume and conversion rates</li>
+                    <li>Revenue breakdown by stream</li>
+                    <li>Downloadable PDF/Excel reports</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div style="font-size:1.8rem; margin-bottom:12px;">🛠️</div>
+                <h3 style="margin-bottom:8px; color:var(--primary);">Service Management</h3>
+                <ul class="feature-list">
+                    <li>Service provider onboarding</li>
+                    <li>Booking management & status</li>
+                    <li>Payout tracking & processing</li>
+                    <li>Commission rate management</li>
+                    <li>Service quality monitoring</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div style="font-size:1.8rem; margin-bottom:12px;">📢</div>
+                <h3 style="margin-bottom:8px; color:var(--primary);">Content Management</h3>
+                <ul class="feature-list">
+                    <li>Homepage banners & promotions</li>
+                    <li>Push notification broadcasts</li>
+                    <li>Blog & article publishing</li>
+                    <li>City & area master data</li>
+                    <li>FAQ and help content</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div style="font-size:1.8rem; margin-bottom:12px;">⚖️</div>
+                <h3 style="margin-bottom:8px; color:var(--primary);">Dispute Management</h3>
+                <ul class="feature-list">
+                    <li>Fake listing report handling</li>
+                    <li>User complaint resolution</li>
+                    <li>Refund management</li>
+                    <li>Strike system administration</li>
+                    <li>Account suspension workflow</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LISTING FLOW -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">User Flows</div>
+            <h2 class="section-title">Key User Journey Flows</h2>
+            <p class="section-subtitle">Step-by-step flows for the three primary user journeys on the platform</p>
+        </div>
+
+        <div class="grid-3">
+            <!-- Buyer Flow -->
+            <div class="card">
+                <h3 style="color:var(--primary); margin-bottom:20px; font-size:1rem;">🔍 Buyer Journey</h3>
+                <div class="flow-steps">
+                    <div class="flow-step">
+                        <div class="flow-step-num">1</div>
+                        <div class="flow-step-content">
+                            <div class="flow-step-title">Register & Set Preferences</div>
+                            <div class="flow-step-desc">OTP login, set city, budget & property type</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-num">2</div>
+                        <div class="flow-step-content">
+                            <div class="flow-step-title">Search & Filter</div>
+                            <div class="flow-step-desc">Use advanced filters or map view to find properties</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-num">3</div>
+                        <div class="flow-step-content">
+                            <div class="flow-step-title">View Property Details</div>
+                            <div class="flow-step-desc">Browse photos, video, location & amenities</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-num">4</div>
+                        <div class="flow-step-content">
+                            <div class="flow-step-title">Contact Owner</div>
+                            <div class="flow-step-desc">Call, WhatsApp, request callback or book site visit</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-num">5</div>
+                        <div class="flow-step-content">
+                            <div class="flow-step-title">Visit Property</div>
+                            <div class="flow-step-desc">Attend booked site visit, inspect property</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-num">6</div>
+                        <div class="flow-step-content">
+                            <div class="flow-step-title">Get Services</div>
+                            <div class="flow-step-desc">Legal check, home loan, interior, Vastu</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seller Flow -->
+            <div class="card">
+                <h3 style="color:var(--secondary); margin-bottom:20px; font-size:1rem;">🏠 Seller / Owner Journey</h3>
+                <div class="flow-steps">
+                    <div class="flow-step">
+                        <div class="flow-step-num">1</div>
+                        <div class="flow-step-content">
+                            <div class="flow-step-title">Register & Verify</div>
+                            <div class="flow-step-desc">OTP login, Aadhaar/PAN KYC verification</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-num">2</div>
+                        <div class="flow-step-content">
+                            <div class="flow-step-title">Create Listing</div>
+                            <div class="flow-step-desc">Fill property details, upload photos, pin location</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-num">3</div>
+                        <div class="flow-step-content">
+                            <div class="flow-step-title">Submit for Approval</div>
+                            <div class="flow-step-desc">Admin reviews and approves listing within 24hrs</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-num">4</div>
+                        <div class="flow-step-content">
+                            <div class="flow-step-title">Receive Leads</div>
+                            <div class="flow-step-desc">Get notified of calls, callbacks, visit requests</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-num">5</div>
+                        <div class="flow-step-content">
+                            <div class="flow-step-title">Manage in Dashboard</div>
+                            <div class="flow-step-desc">Track all leads, update status, set follow-ups</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-num">6</div>
+                        <div class="flow-step-content">
+                            <div class="flow-step-title">Close the Deal</div>
+                            <div class="flow-step-desc">Mark listing as sold, leave review</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Provider Flow -->
+            <div class="card">
+                <h3 style="color:var(--accent); margin-bottom:20px; font-size:1rem;">🛠️ Service Provider Journey</h3>
+                <div class="flow-steps">
+                    <div class="flow-step">
+                        <div class="flow-step-num">1</div>
+                        <div class="flow-step-content">
+                            <div class="flow-step-title">Apply to Join</div>
+                            <div class="flow-step-desc">Fill application with credentials & portfolio</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-num">2</div>
+                        <div class="flow-step-content">
+                            <div class="flow-step-title">Admin Approval</div>
+                            <div class="flow-step-desc">Platform verifies credentials and approves</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-num">3</div>
+                        <div class="flow-step-content">
+                            <div class="flow-step-title">Setup Profile</div>
+                            <div class="flow-step-desc">Add bio, portfolio, services, pricing & availability</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-num">4</div>
+                        <div class="flow-step-content">
+                            <div class="flow-step-title">Receive Bookings</div>
+                            <div class="flow-step-desc">Get notified of new client bookings</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-num">5</div>
+                        <div class="flow-step-content">
+                            <div class="flow-step-title">Deliver Service</div>
+                            <div class="flow-step-desc">Consult, deliver report/design, track on dashboard</div>
+                        </div>
+                    </div>
+                    <div class="flow-step">
+                        <div class="flow-step-num">6</div>
+                        <div class="flow-step-content">
+                            <div class="flow-step-title">Get Paid</div>
+                            <div class="flow-step-desc">Platform releases payout after service completion</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TECH STACK -->
+<section class="section section-alt" id="techstack">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Technology</div>
+            <h2 class="section-title">Recommended Tech Stack</h2>
+            <p class="section-subtitle">Production-ready, scalable technology choices optimized for the Indian market</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="tech-category">
+                    <div class="tech-category-title">📱 Frontend & Mobile</div>
+                    <div class="tech-tags">
+                        <span class="tech-tag"><span class="tech-dot" style="background:#61dafb;"></span> React Native</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#02569b;"></span> Flutter (Alt)</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#000;"></span> Next.js (Web)</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#61dafb;"></span> React.js</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#3178c6;"></span> TypeScript</span>
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <div class="tech-category-title">⚙️ Backend & API</div>
+                    <div class="tech-tags">
+                        <span class="tech-tag"><span class="tech-dot" style="background:#68a063;"></span> Node.js</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#ff6600;"></span> Express.js</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#3572a5;"></span> Django (Alt)</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#e10098;"></span> GraphQL</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#007acc;"></span> REST APIs</span>
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <div class="tech-category-title">🗄️ Database</div>
+                    <div class="tech-tags">
+                        <span class="tech-tag"><span class="tech-dot" style="background:#336791;"></span> PostgreSQL</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#4db33d;"></span> MongoDB</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#dc382d;"></span> Redis</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#f29111;"></span> Elasticsearch</span>
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <div class="tech-category-title">☁️ Cloud & Storage</div>
+                    <div class="tech-tags">
+                        <span class="tech-tag"><span class="tech-dot" style="background:#ff9900;"></span> AWS S3</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#f6821f;"></span> Cloudflare CDN</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#4285f4;"></span> Google Cloud</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#2496ed;"></span> Docker</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#326ce5;"></span> Kubernetes</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="tech-category">
+                    <div class="tech-category-title">🗺️ Maps & Location</div>
+                    <div class="tech-tags">
+                        <span class="tech-tag"><span class="tech-dot" style="background:#4285f4;"></span> Google Maps API</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#00b0ff;"></span> Geocoding API</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#34a853;"></span> Places API</span>
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <div class="tech-category-title">💳 Payments</div>
+                    <div class="tech-tags">
+                        <span class="tech-tag"><span class="tech-dot" style="background:#072654;"></span> Razorpay</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#00b0ff;"></span> Cashfree</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#ff6600;"></span> PhonePe (Alt)</span>
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <div class="tech-category-title">🔔 Notifications & Comms</div>
+                    <div class="tech-tags">
+                        <span class="tech-tag"><span class="tech-dot" style="background:#ffca28;"></span> Firebase FCM</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#f22f46;"></span> Twilio SMS</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#25d366;"></span> WhatsApp API</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#0078d4;"></span> MSG91</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#ea4335;"></span> SendGrid Email</span>
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <div class="tech-category-title">🎥 Video & Real-time</div>
+                    <div class="tech-tags">
+                        <span class="tech-tag"><span class="tech-dot" style="background:#2d8cff;"></span> Zoom SDK</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#ff6b35;"></span> Daily.co</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#010101;"></span> Socket.io</span>
+                    </div>
+                </div>
+                <div class="tech-category">
+                    <div class="tech-category-title">🔐 Auth & Security</div>
+                    <div class="tech-tags">
+                        <span class="tech-tag"><span class="tech-dot" style="background:#ffca28;"></span> Firebase Auth</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#000;"></span> JWT Tokens</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#e91e63;"></span> OTP Login</span>
+                        <span class="tech-tag"><span class="tech-dot" style="background:#607d8b;"></span> SSL/TLS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DATABASE SCHEMA -->
+<section class="section" id="database">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Database Design</div>
+            <h2 class="section-title">Core Database Schema</h2>
+            <p class="section-subtitle">Primary database tables and field definitions for the platform</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="schema-card">
+                <div class="schema-header">
+                    <span class="schema-dot" style="background:#ff5f57;"></span>
+                    <span class="schema-dot" style="background:#febc2e;"></span>
+                    <span class="schema-dot" style="background:#28c840;"></span>
+                    <span class="schema-table-name">TABLE: users</span>
+                </div>
+                <div class="schema-body">
+                    <div class="schema-field"><span class="schema-field-name">id</span><span class="schema-field-type">UUID PRIMARY KEY</span></div>
+                    <div class="schema-field"><span class="schema-field-name">name</span><span class="schema-field-type">VARCHAR(100)</span></div>
+                    <div class="schema-field"><span class="schema-field-name">phone</span><span class="schema-field-type">VARCHAR(15) UNIQUE</span><span class="schema-field-note">-- OTP verified</span></div>
+                    <div class="schema-field"><span class="schema-field-name">email</span><span class="schema-field-type">VARCHAR(200)</span></div>
+                    <div class="schema-field"><span class="schema-field-name">role</span><span class="schema-field-type">ENUM</span><span class="schema-field-note">-- buyer/owner/broker/builder/admin</span></div>
+                    <div class="schema-field"><span class="schema-field-name">kyc_status</span><span class="schema-field-type">ENUM</span><span class="schema-field-note">-- pending/verified/rejected</span></div>
+                    <div class="schema-field"><span class="schema-field-name">verified_badge</span><span class="schema-field-type">BOOLEAN DEFAULT false</span></div>
+                    <div class="schema-field"><span class="schema-field-name">aadhaar_number</span><span class="schema-field-type">VARCHAR(12) ENCRYPTED</span></div>
+                    <div class="schema-field"><span class="schema-field-name">pan_number</span><span class="schema-field-type">VARCHAR(10) ENCRYPTED</span></div>
+                    <div class="schema-field"><span class="schema-field-name">city</span><span class="schema-field-type">VARCHAR(100)</span></div>
+                    <div class="schema-field"><span class="schema-field-name">profile_photo</span><span class="schema-field-type">TEXT</span><span class="schema-field-note">-- S3 URL</span></div>
+                    <div class="schema-field"><span class="schema-field-name">created_at</span><span class="schema-field-type">TIMESTAMP</span></div>
+                    <div class="schema-field"><span class="schema-field-name">last_login</span><span class="schema-field-type">TIMESTAMP</span></div>
+                    <div class="schema-field"><span class="schema-field-name">is_active</span><span class="schema-field-type">BOOLEAN DEFAULT true</span></div>
+                    <div class="schema-field"><span class="schema-field-name">strike_count</span><span class="schema-field-type">INTEGER DEFAULT 0</span></div>
+                </div>
+            </div>
+
+            <div class="schema-card">
+                <div class="schema-header">
+                    <span class="schema-dot" style="background:#ff5f57;"></span>
+                    <span class="schema-dot" style="background:#febc2e;"></span>
+                    <span class="schema-dot" style="background:#28c840;"></span>
+                    <span class="schema-table-name">TABLE: properties</span>
+                </div>
+                <div class="schema-body">
+                    <div class="schema-field"><span class="schema-field-name">id</span><span class="schema-field-type">UUID PRIMARY KEY</span></div>
+                    <div class="schema-field"><span class="schema-field-name">user_id</span><span class="schema-field-type">UUID FK → users</span></div>
+                    <div class="schema-field"><span class="schema-field-name">title</span><span class="schema-field-type">VARCHAR(200)</span></div>
+                    <div class="schema-field"><span class="schema-field-name">description</span><span class="schema-field-type">TEXT</span></div>
+                    <div class="schema-field"><span class="schema-field-name">property_type</span><span class="schema-field-type">ENUM</span><span class="schema-field-note">-- residential/commercial/land</span></div>
+                    <div class="schema-field"><span class="schema-field-name">sub_type</span><span class="schema-field-type">VARCHAR(50)</span><span class="schema-field-note">-- house/apartment/plot...</span></div>
+                    <div class="schema-field"><span class="schema-field-name">price</span><span class="schema-field-type">DECIMAL(15,2)</span></div>
+                    <div class="schema-field"><span class="schema-field-name">price_negotiable</span><span class="schema-field-type">BOOLEAN</span></div>
+                    <div class="schema-field"><span class="schema-field-name">area</span><span class="schema-field-type">DECIMAL(10,2)</span></div>
+                    <div class="schema-field"><span class="schema-field-name">area_unit</span><span class="schema-field-type">ENUM</span><span class="schema-field-note">-- sqft/sqyd/acres/guntas</span></div>
+                    <div class="schema-field"><span class="schema-field-name">bhk</span><span class="schema-field-type">INTEGER</span></div>
+                    <div class="schema-field"><span class="schema-field-name">floors</span><span class="schema-field-type">INTEGER</span></div>
+                    <div class="schema-field"><span class="schema-field-name">age_years</span><span class="schema-field-type">INTEGER</span></div>
+                    <div class="schema-field"><span class="schema-field-name">facing</span><span class="schema-field-type">ENUM</span><span class="schema-field-note">-- East/West/North/South/Corner</span></div>
+                    <div class="schema-field"><span class="schema-field-name">listing_type</span><span class="schema-field-type">ENUM</span><span class="schema-field-note">-- owner/broker/builder</span></div>
+                    <div class="schema-field"><span class="schema-field-name">rera_number</span><span class="schema-field-type">VARCHAR(50)</span></div>
+                    <div class="schema-field"><span class="schema-field-name">city</span><span class="schema-field-type">VARCHAR(100)</span></div>
+                    <div class="schema-field"><span class="schema-field-name">area_locality</span><span class="schema-field-type">VARCHAR(200)</span></div>
+                    <div class="schema-field"><span class="schema-field-name">pincode</span><span class="schema-field-type">VARCHAR(10)</span></div>
+                    <div class="schema-field"><span class="schema-field-name">latitude</span><span class="schema-field-type">DECIMAL(10,8)</span></div>
+                    <div class="schema-field"><span class="schema-field-name">longitude</span><span class="schema-field-type">DECIMAL(11,8)</span></div>
+                    <div class="schema-field"><span class="schema-field-name">verified_level</span><span class="schema-field-type">INTEGER DEFAULT 0</span><span class="schema-field-note">-- 0/1/2/3</span></div>
+                    <div class="schema-field"><span class="schema-field-name">status</span><span class="schema-field-type">ENUM</span><span class="schema-field-note">-- pending/active/sold/rejected</span></div>
+                    <div class="schema-field"><span class="schema-field-name">views_count</span><span class="schema-field-type">INTEGER DEFAULT 0</span></div>
+                    <div class="schema-field"><span class="schema-field-name">is_featured</span><span class="schema-field-type">BOOLEAN DEFAULT false</span></div>
+                    <div class="schema-field"><span class="schema-field-name">created_at</span><span class="schema-field-type">TIMESTAMP</span></div>
+                    <div class="schema-field"><span class="schema-field-name">approved_at</span><span class="schema-field-type">TIMESTAMP</span></div>
+                </div>
+            </div>
+
+            <div class="schema-card">
+                <div class="schema-header">
+                    <span class="schema-dot" style="background:#ff5f57;"></span>
+                    <span class="schema-dot" style="background:#febc2e;"></span>
+                    <span class="schema-dot" style="background:#28c840;"></span>
+                    <span class="schema-table-name">TABLE: leads</span>
+                </div>
+                <div class="schema-body">
+                    <div class="schema-field"><span class="schema-field-name">id</span><span class="schema-field-type">UUID PRIMARY KEY</span></div>
+                    <div class="schema-field"><span class="schema-field-name">property_id</span><span class="schema-field-type">UUID FK → properties</span></div>
+                    <div class="schema-field"><span class="schema-field-name">buyer_id</span><span class="schema-field-type">UUID FK → users</span></div>
+                    <div class="schema-field"><span class="schema-field-name">owner_id</span><span class="schema-field-type">UUID FK → users</span></div>
+                    <div class="schema-field"><span class="schema-field-name">lead_type</span><span class="schema-field-type">ENUM</span><span class="schema-field-note">-- call/callback/visit/message</span></div>
+                    <div class="schema-field"><span class="schema-field-name">status</span><span class="schema-field-type">ENUM</span><span class="schema-field-note">-- new/contacted/visit/negotiation/closed</span></div>
+                    <div class="schema-field"><span class="schema-field-name">notes</span><span class="schema-field-type">TEXT</span></div>
+                    <div class="schema-field"><span class="schema-field-name">follow_up_date</span><span class="schema-field-type">TIMESTAMP</span></div>
+                    <div class="schema-field"><span class="schema-field-name">created_at</span><span class="schema-field-type">TIMESTAMP</span></div>
+                    <div class="schema-field"><span class="schema-field-name">updated_at</span><span class="schema-field-type">TIMESTAMP</span></div>
+                </div>
+            </div>
+
+            <div class="schema-card">
+                <div class="schema-header">
+                    <span class="schema-dot" style="background:#ff5f57;"></span>
+                    <span class="schema-dot" style="background:#febc2e;"></span>
+                    <span class="schema-dot" style="background:#28c840;"></span>
+                    <span class="schema-table-name">TABLE: service_bookings</span>
+                </div>
+                <div class="schema-body">
+                    <div class="schema-field"><span class="schema-field-name">id</span><span class="schema-field-type">UUID PRIMARY KEY</span></div>
+                    <div class="schema-field"><span class="schema-field-name">user_id</span><span class="schema-field-type">UUID FK → users</span></div>
+                    <div class="schema-field"><span class="schema-field-name">service_type</span><span class="schema-field-type">ENUM</span><span class="schema-field-note">-- legal/vastu/interior/arch/loan</span></div>
+                    <div class="schema-field"><span class="schema-field-name">provider_id</span><span class="schema-field-type">UUID FK → users</span></div>
+                    <div class="schema-field"><span class="schema-field-name">package_name</span><span class="schema-field-type">VARCHAR(100)</span></div>
+                    <div class="schema-field"><span class="schema-field-name">amount</span><span class="schema-field-type">DECIMAL(10,2)</span></div>
+                    <div class="schema-field"><span class="schema-field-name">platform_fee</span><span class="schema-field-type">DECIMAL(10,2)</span></div>
+                    <div class="schema-field"><span class="schema-field-name">status</span><span class="schema-field-type">ENUM</span><span class="schema-field-note">-- pending/confirmed/completed/cancelled</span></div>
+                    <div class="schema-field"><span class="schema-field-name">documents_url</span><span class="schema-field-type">JSON</span><span class="schema-field-note">-- S3 URLs array</span></div>
+                    <div class="schema-field"><span class="schema-field-name">scheduled_at</span><span class="schema-field-type">TIMESTAMP</span></div>
+                    <div class="schema-field"><span class="schema-field-name">completed_at</span><span class="schema-field-type">TIMESTAMP</span></div>
+                    <div class="schema-field"><span class="schema-field-name">report_url</span><span class="schema-field-type">TEXT</span></div>
+                    <div class="schema-field"><span class="schema-field-name">rating</span><span class="schema-field-type">INTEGER</span><span class="schema-field-note">-- 1 to 5</span></div>
+                    <div class="schema-field"><span class="schema-field-name">review</span><span class="schema-field-type">TEXT</span></div>
+                    <div class="schema-field"><span class="schema-field-name">created_at</span><span class="schema-field-type">TIMESTAMP</span></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- BUSINESS MODEL -->
+<section class="section section-alt" id="business">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Business Model</div>
+            <h2 class="section-title">Revenue Streams</h2>
+            <p class="section-subtitle">Eight diversified revenue streams ensuring platform sustainability and growth</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="revenue-card" style="border-color:#1976d2;">
+                <h4>📋 Subscription Plans</h4>
+                <p>Monthly/yearly plans for brokers, agents, and builders with tiered listing limits, lead access, and analytics features</p>
+                <div class="revenue-amount">₹2,000 – ₹10,000 / month</div>
+            </div>
+            <div class="revenue-card" style="border-color:#2e7d32;">
+                <h4>🚀 Listing Boost & Featured Ads</h4>
+                <p>Property owners pay to feature their listing on top of search results, homepage banners, and city spotlights</p>
+                <div class="revenue-amount">₹299 – ₹25,000 / placement</div>
+            </div>
+            <div class="revenue-card" style="border-color:#e65100;">
+                <h4>✅ Verification Services</h4>
+                <p>Charge property owners and buyers for property document verification, KYC, and field verification visits</p>
+                <div class="revenue-amount">₹499 – ₹2,999 / verification</div>
+            </div>
+            <div class="revenue-card" style="border-color:#7b1fa2;">
+                <h4>⚖️ Legal Service Commission</h4>
+                <p>Platform earns 25-30% commission on every legal consultation, document review, and registration assistance booked</p>
+                <div class="revenue-amount">25–30% per booking</div>
+            </div>
+            <div class="revenue-card" style="border-color:#00796b;">
+                <h4>🏦 Home Loan Referral (DSA)</h4>
+                <p>Platform registered as DSA with partner banks earns referral commission on every successfully disbursed home loan</p>
+                <div class="revenue-amount">₹5,000 – ₹25,000 / disbursed loan</div>
+            </div>
+            <div class="revenue-card" style="border-color:#e91e63;">
+                <h4>🎨 Interior & Architecture Commission</h4>
+                <p>Platform earns 20-25% commission on interior design, Vastu, and architecture service bookings made through platform</p>
+                <div class="revenue-amount">20–25% per service booking</div>
+            </div>
+            <div class="revenue-card" style="border-color:#f9a825;">
+                <h4>📢 Display Advertising</h4>
+                <p>Builder project ads, bank home loan ads, insurance ads, and home furnishing brand advertisements on platform</p>
+                <div class="revenue-amount">₹15,000 – ₹1,00,000 / month</div>
+            </div>
+            <div class="revenue-card" style="border-color:#455a64;">
+                <h4>💰 Transaction Commission (Future)</h4>
+                <p>1-2% platform fee on property transactions that are fully managed, documented, and closed through the platform</p>
+                <div class="revenue-amount">1–2% of deal value</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRICING PLANS -->
+<section class="section" id="pricing">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Pricing</div>
+            <h2 class="section-title">Subscription Pricing Plans</h2>
+            <p class="section-subtitle">Broker and builder subscription plans designed for Indian market price sensitivity</p>
+        </div>
+
+        <div class="grid-4">
+            <div class="pricing-card">
+                <div class="pricing-plan-name">Individual Owner</div>
+                <div class="pricing-amount">Free</div>
+                <div class="pricing-period">1 free listing always</div>
+                <ul class="pricing-features">
+                    <li class="yes">1 property listing</li>
+                    <li class="yes">Basic lead notifications</li>
+                    <li class="yes">Owner profile</li>
+                    <li class="yes">Direct call & WhatsApp</li>
+                    <li class="no">Analytics dashboard</li>
+                    <li class="no">Featured listing</li>
+                    <li class="no">Priority support</li>
+                </ul>
+                <a href="#" class="btn btn-outline">Get Started Free</a>
+            </div>
+
+            <div class="pricing-card">
+                <div class="pricing-plan-name">Broker Starter</div>
+                <div class="pricing-amount">₹1,999</div>
+                <div class="pricing-period">per month (billed monthly)</div>
+                <ul class="pricing-features">
+                    <li class="yes">10 active listings</li>
+                    <li class="yes">Lead management CRM</li>
+                    <li class="yes">Basic analytics</li>
+                    <li class="yes">Broker profile & RERA</li>
+                    <li class="yes">Email + chat support</li>
+                    <li class="no">Featured listings</li>
+                    <li class="no">Team members</li>
+                </ul>
+                <a href="#" class="btn btn-outline">Start Plan</a>
+            </div>
+
+            <div class="pricing-card featured">
+                <div class="pricing-plan-name">Broker Pro</div>
+                <div class="pricing-amount">₹4,999</div>
+                <div class="pricing-period">per month (billed monthly)</div>
+                <ul class="pricing-features">
+                    <li class="yes">50 active listings</li>
+                    <li class="yes">Advanced lead CRM</li>
+                    <li class="yes">Full analytics & export</li>
+                    <li class="yes">3 featured listings</li>
+                    <li class="yes">2 team members</li>
+                    <li class="yes">Priority support</li>
+                    <li class="yes">Listing boost credits</li>
+                </ul>
+                <a href="#" class="btn btn-primary">Start Plan</a>
+            </div>
+
+            <div class="pricing-card">
+                <div class="pricing-plan-name">Builder Enterprise</div>
+                <div class="pricing-amount">₹15,000+</div>
+                <div class="pricing-period">per month (custom)</div>
+                <ul class="pricing-features">
+                    <li class="yes">Unlimited listings</li>
+                    <li class="yes">Project-level profiles</li>
+                    <li class="yes">Dedicated account manager</li>
+                    <li class="yes">Homepage banner ads</li>
+                    <li class="yes">Unlimited team members</li>
+                    <li class="yes">API access</li>
+                    <li class="yes">White-glove support</li>
+                </ul>
+                <a href="#" class="btn btn-outline">Contact Sales</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ROADMAP -->
+<section class="section section-alt" id="roadmap">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Development Roadmap</div>
+            <h2 class="section-title">Build Phases & Timeline</h2>
+            <p class="section-subtitle">A phased approach from MVP to full ecosystem over 18 months</p>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot">1</div>
+                <div class="timeline-phase">Phase 1</div>
+                <div class="timeline-title">Core Marketplace MVP</div>
+                <div class="timeline-duration">📅 Month 1–4 · Focus: Build supply & demand</div>
+                <div class="timeline-features">
+                    <span class="timeline-feature">User Registration & OTP Login</span>
+                    <span class="timeline-feature">Property Listing with Photos</span>
+                    <span class="timeline-feature">Advanced Search & Filters</span>
+                    <span class="timeline-feature">Property Detail Page</span>
+                    <span class="timeline-feature">Contact Owner (Call/WhatsApp)</span>
+                    <span class="timeline-feature">Request Callback</span>
+                    <span class="timeline-feature">Basic Admin Panel</span>
+                    <span class="timeline-feature">iOS + Android App</span>
+                    <span class="timeline-feature">SEO-Optimized Web Platform</span>
+                    <span class="timeline-feature">Google Maps Integration</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">2</div>
+                <div class="timeline-phase">Phase 2</div>
+                <div class="timeline-title">Trust, Engagement & Monetization</div>
+                <div class="timeline-duration">📅 Month 5–7 · Focus: Build trust, start revenue</div>
+                <div class="timeline-features">
+                    <span class="timeline-feature">Property Verification System</span>
+                    <span class="timeline-feature">Owner KYC (Aadhaar/PAN)</span>
+                    <span class="timeline-feature">Site Visit Booking</span>
+                    <span class="timeline-feature">Lead Management Dashboard</span>
+                    <span class="timeline-feature">Broker Subscription Plans</span>
+                    <span class="timeline-feature">Listing Boost & Featured</span>
+                    <span class="timeline-feature">In-App Chat / Messaging</span>
+                    <span class="timeline-feature">Push Notifications</span>
+                    <span class="timeline-feature">Report Fake Listing</span>
+                    <span class="timeline-feature">Razorpay Payment Integration</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">3</div>
+                <div class="timeline-phase">Phase 3</div>
+                <div class="timeline-title">Service Marketplace Launch</div>
+                <div class="timeline-duration">📅 Month 8–11 · Focus: Full ecosystem, new revenue</div>
+                <div class="timeline-features">
+                    <span class="timeline-feature">Legal Services Module</span>
+                    <span class="timeline-feature">Vastu Consultation</span>
+                    <span class="timeline-feature">Home Loan Module</span>
+                    <span class="timeline-feature">Interior Design Marketplace</span>
+                    <span class="timeline-feature">Architecture Services</span>
+                    <span class="timeline-feature">Service Provider Onboarding</span>
+                    <span class="timeline-feature">Booking Management System</span>
+                    <span class="timeline-feature">Video Consultation (Zoom/Daily)</span>
+                    <span class="timeline-feature">Review & Rating System</span>
+                    <span class="timeline-feature">Provider Payout Dashboard</span>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-dot">4</div>
+                <div class="timeline-phase">Phase 4</div>
+                <div class="timeline-title">Growth, Intelligence & Expansion</div>
+                <div class="timeline-duration">📅 Month 12–18 · Focus: Scale, AI, national expansion</div>
+                <div class="timeline-features">
+                    <span class="timeline-feature">AI Property Recommendations</span>
+                    <span class="timeline-feature">Property Valuation Tool</span>
+                    <span class="timeline-feature">Builder Project Listings</span>
+                    <span class="timeline-feature">NRI Assistance Features</span>
+                    <span class="timeline-feature">Rental Management</span>
+                    <span class="timeline-feature">Contractor Marketplace</span>
+                    <span class="timeline-feature">Advanced Analytics Dashboard</span>
+                    <span class="timeline-feature">Third-party API Access</span>
+                    <span class="timeline-feature">Multi-city Expansion</span>
+                    <span class="timeline-feature">Property Management Services</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="section" id="comparison">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Competitive Analysis</div>
+            <h2 class="section-title">Platform Comparison</h2>
+            <p class="section-subtitle">How your platform compares to existing market leaders — your differentiation is clear</p>
+        </div>
+
+        <div style="overflow-x:auto; border-radius:16px; box-shadow:var(--shadow);">
+            <table class="compare-table">
+                <thead>
+                    <tr>
+                        <th>Feature / Capability</th>
+                        <th>MagicBricks</th>
+                        <th>NoBroker</th>
+                        <th>99acres</th>
+                        <th class="our-col">🏆 Your Platform</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Property Listing</td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td><td class="our-col"><span class="check-yes">✓</span></td></tr>
+                    <tr><td>Owner Direct Listing (No Broker)</td><td><span class="check-no">✗</span></td><td><span class="check-yes">✓</span></td><td><span class="check-no">✗</span></td><td class="our-col"><span class="check-yes">✓</span></td></tr>
+                    <tr><td>Agricultural / Farm Land</td><td><span class="check-no">✗</span></td><td><span class="check-no">✗</span></td><td><span class="check-no">✗</span></td><td class="our-col"><span class="check-yes">✓</span></td></tr>
+                    <tr><td>Property Verification System</td><td><span class="check-no">✗</span></td><td><span class="check-yes">✓</span></td><td><span class="check-no">✗</span></td><td class="our-col"><span class="check-yes">✓ (3 levels)</span></td></tr>
+                    <tr><td>Legal Services</td><td><span class="check-no">✗</span></td><td><span class="check-yes">✓</span></td><td><span class="check-no">✗</span></td><td class="our-col"><span class="check-yes">✓ (Full suite)</span></td></tr>
+                    <tr><td>Home Loan Assistance</td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td><td class="our-col"><span class="check-yes">✓</span></td></tr>
+                    <tr><td>Interior Design Services</td><td><span class="check-no">✗</span></td><td><span class="check-yes">✓</span></td><td><span class="check-no">✗</span></td><td class="our-col"><span class="check-yes">✓</span></td></tr>
+                    <tr><td>Vastu Consultation</td><td><span class="check-no">✗</span></td><td><span class="check-no">✗</span></td><td><span class="check-no">✗</span></td><td class="our-col"><span class="check-yes">✓</span></td></tr>
+                    <tr><td>Architecture Services</td><td><span class="check-no">✗</span></td><td><span class="check-no">✗</span></td><td><span class="check-no">✗</span></td><td class="our-col"><span class="check-yes">✓</span></td></tr>
+                    <tr><td>Construction Consultation</td><td><span class="check-no">✗</span></td><td><span class="check-no">✗</span></td><td><span class="check-no">✗</span></td><td class="our-col"><span class="check-yes">✓</span></td></tr>
+                    <tr><td>Site Visit Booking</td><td><span class="check-no">✗</span></td><td><span class="check-yes">✓</span></td><td><span class="check-no">✗</span></td><td class="our-col"><span class="check-yes">✓</span></td></tr>
+                    <tr><td>Lead Management CRM</td><td>Basic</td><td>Basic</td><td>Basic</td><td class="our-col"><span class="check-yes">✓ (Full CRM)</span></td></tr>
+                    <tr><td>Builder Project Listings</td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td><td class="our-col"><span class="check-yes">✓</span></td></tr>
+                    <tr><td>Rental Management</td><td><span class="check-no">✗</span></td><td><span class="check-yes">✓</span></td><td><span class="check-no">✗</span></td><td class="our-col"><span class="check-yes">✓ (Phase 4)</span></td></tr>
+                    <tr><td>NRI Property Services</td><td>Basic</td><td><span class="check-no">✗</span></td><td>Basic</td><td class="our-col"><span class="check-yes">✓ (Phase 4)</span></td></tr>
+                    <tr><td>AI Property Recommendations</td><td>Basic</td><td>Basic</td><td>Basic</td><td class="our-col"><span class="check-yes">✓ (Phase 4)</span></td></tr>
+                    <tr><td>Complete Ecosystem (End-to-End)</td><td><span class="check-no">✗</span></td><td>Partial</td><td><span class="check-no">✗</span></td><td class="our-col"><span class="check-yes">✓ UNIQUE</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- RISKS -->
+<section class="section section-alt" id="risks">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Risk Management</div>
+            <h2 class="section-title">Risk Factors & Mitigation</h2>
+            <p class="section-subtitle">Proactively identifying and planning around key business and technical risks</p>
+        </div>
+
+        <div class="grid-2">
+            <div>
+                <div class="risk-item">
+                    <span class="risk-level risk-high">High</span>
+                    <div class="risk-content">
+                        <h4>Fake & Fraudulent Listings</h4>
+                        <p>Scammers posting fake properties to collect buyer deposits or personal data</p>
+                        <p style="color:#2e7d32; font-size:0.8rem; margin-top:6px;">✓ Mitigation: 3-level verification, AI duplicate detection, user reporting system, 3-strike suspension policy</p>
+                    </div>
+                </div>
+                <div class="risk-item">
+                    <span class="risk-level risk-high">High</span>
+                    <div class="risk-content">
+                        <h4>Low Initial Listing Supply</h4>
+                        <p>New platform chicken-and-egg problem — buyers leave if no listings, sellers leave if no buyers</p>
+                        <p style="color:#2e7d32; font-size:0.8rem; margin-top:6px;">✓ Mitigation: Launch in 1-2 cities only, manually seed 500 quality listings, partner with local broker associations</p>
+                    </div>
+                </div>
+                <div class="risk-item">
+                    <span class="risk-level risk-medium">Medium</span>
+                    <div class="risk-content">
+                        <h4>Service Quality Control</h4>
+                        <p>Low quality legal, Vastu, or interior service providers damaging platform reputation</p>
+                        <p style="color:#2e7d32; font-size:0.8rem; margin-top:6px;">✓ Mitigation: Thorough vetting, credential verification, rating system, refund policy, 90-day probation for new providers</p>
+                    </div>
+                </div>
+                <div class="risk-item">
+                    <span class="risk-level risk-medium">Medium</span>
+                    <div class="risk-content">
+                        <h4>Broker Resistance</h4>
+                        <p>Established brokers may resist or sabotage owner-direct listings as it threatens their model</p>
+                        <p style="color:#2e7d32; font-size:0.8rem; margin-top:6px;">✓ Mitigation: Give brokers superior CRM tools, lead management, and visibility than they have on any other platform</p>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="risk-item">
+                    <span class="risk-level risk-medium">Medium</span>
+                    <div class="risk-content">
+                        <h4>Data Privacy Breach</h4>
+                        <p>Buyer phone numbers exposed to spam, or KYC documents leaked</p>
+                        <p style="color:#2e7d32; font-size:0.8rem; margin-top:6px;">✓ Mitigation: Phone masking, encrypted KYC storage, role-based access, regular security audits, IT Act compliance</p>
+                    </div>
+                </div>
+                <div class="risk-item">
+                    <span class="risk-level risk-medium">Medium</span>
+                    <div class="risk-content">
+                        <h4>Single Revenue Dependency</h4>
+                        <p>Over-reliance on subscription revenue makes platform vulnerable to market downturns</p>
+                        <p style="color:#2e7d32; font-size:0.8rem; margin-top:6px;">✓ Mitigation: 8 diversified revenue streams built into product from Phase 1-3, ensuring multi-source income</p>
+                    </div>
+                </div>
+                <div class="risk-item">
+                    <span class="risk-level risk-low">Low</span>
+                    <div class="risk-content">
+                        <h4>RERA & Regulatory Compliance</h4>
+                        <p>Non-compliance with RERA regulations for builder listings or DSA rules for loan referrals</p>
+                        <p style="color:#2e7d32; font-size:0.8rem; margin-top:6px;">✓ Mitigation: RERA number mandatory for builders, legal counsel on retainer, DSA registration with partner banks from Day 1</p>
+                    </div>
+                </div>
+                <div class="risk-item">
+                    <span class="risk-level risk-low">Low</span>
+                    <div class="risk-content">
+                        <h4>Technical Scalability</h4>
+                        <p>Platform performance issues during rapid user growth or media-heavy property uploads</p>
+                        <p style="color:#2e7d32; font-size:0.8rem; margin-top:6px;">✓ Mitigation: Cloud auto-scaling, CDN for media, Elasticsearch for search, Redis caching, load testing before launch</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMPLIANCE -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Legal & Compliance</div>
+            <h2 class="section-title">Regulatory Compliance</h2>
+            <p class="section-subtitle">Key legal and regulatory requirements the platform must comply with from Day 1</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="compliance-item">
+                <h4>🏛️ RERA Compliance</h4>
+                <p>Mandatory RERA registration number display for all builder/developer listings of under-construction projects. Platform cannot list un-RERA registered projects.</p>
+            </div>
+            <div class="compliance-item">
+                <h4>🔐 Data Privacy (IT Act)</h4>
+                <p>User data protection per India's IT Act and upcoming DPDP Act. Consent required for phone number display. Encrypted storage for Aadhaar/PAN data.</p>
+            </div>
+            <div class="compliance-item">
+                <h4>📋 KYC Requirements</h4>
+                <p>Aadhaar + PAN verification for verified owner badges. Video KYC option for premium accounts. CKYC compliance for loan-related services.</p>
+            </div>
+            <div class="compliance-item">
+                <h4>💳 Payment Compliance</h4>
+                <p>RBI payment aggregator guidelines compliance. GST registration and invoicing for all service transactions. TDS deduction on service provider payouts above threshold.</p>
+            </div>
+            <div class="compliance-item">
+                <h4>🏦 DSA Registration</h4>
+                <p>Platform must register as Direct Sales Agent (DSA) with each partner bank and NBFC before referring loan applications. Required for legal loan referral commission.</p>
+            </div>
+            <div class="compliance-item">
+                <h4>📜 Terms & Content Policy</h4>
+                <p>No misleading pricing or false property claims. Published dispute resolution policy. RERA-compliant advertisement standards for builder listings and project promotions.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FUTURE FEATURES -->
+<section class="section section-alt" id="future">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Future Roadmap</div>
+            <h2 class="section-title">Future Expansion Features</h2>
+            <p class="section-subtitle">Phase 4 and beyond — transforming the platform into a complete property management ecosystem</p>
+        </div>
+
+        <div class="grid-3">
+            <div class="future-card">
+                <div class="future-icon">🤖</div>
+                <div>
+                    <h4>AI Property Recommendations</h4>
+                    <p>ML-based personalized property suggestions based on search history, budget patterns, and behavioral signals</p>
+                </div>
+            </div>
+            <div class="future-card">
+                <div class="future-icon">📊</div>
+                <div>
+                    <h4>Property Valuation Tool</h4>
+                    <p>AI-powered automated valuation model (AVM) providing instant market price estimates based on location, size, and comparable sales</p>
+                </div>
+            </div>
+            <div class="future-card">
+                <div class="future-icon">🔑</div>
+                <div>
+                    <h4>Rental Property Management</h4>
+                    <p>End-to-end rental management including tenant screening, rent collection, maintenance tracking, and lease management</p>
+                </div>
+            </div>
+            <div class="future-card">
+                <div class="future-icon">✈️</div>
+                <div>
+                    <h4>NRI Property Assistance</h4>
+                    <p>Dedicated services for Non-Resident Indians including remote property management, legal POA, tax compliance, and repatriation assistance</p>
+                </div>
+            </div>
+            <div class="future-card">
+                <div class="future-icon">🏗️</div>
+                <div>
+                    <h4>Builder & Contractor Marketplace</h4>
+                    <p>Platform for finding vetted construction contractors, civil engineers, and project managers with portfolio and review system</p>
+                </div>
+            </div>
+            <div class="future-card">
+                <div class="future-icon">📈</div>
+                <div>
+                    <h4>Property Investment Analytics</h4>
+                    <p>ROI calculator, rental yield analysis, price trend charts, and investment hotspot identification for property investors</p>
+                </div>
+            </div>
+            <div class="future-card">
+                <div class="future-icon">🛡️</div>
+                <div>
+                    <h4>Property Insurance</h4>
+                    <p>Partnership with insurance companies to offer home insurance, title insurance, and property protection plans directly on platform</p>
+                </div>
+            </div>
+            <div class="future-card">
+                <div class="future-icon">🔗</div>
+                <div>
+                    <h4>Blockchain Property Records</h4>
+                    <p>Immutable blockchain-based property ownership records and smart contract-based sale agreements for fraud-proof transactions</p>
+                </div>
+            </div>
+            <div class="future-card">
+                <div class="future-icon">🌐</div>
+                <div>
+                    <h4>Virtual Property Tours</h4>
+                    <p>360° virtual reality property walkthroughs allowing buyers to experience properties remotely with VR headsets or mobile AR</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- LAUNCH STRATEGY -->
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Go-to-Market</div>
+            <h2 class="section-title">Launch Strategy</h2>
+            <p class="section-subtitle">A city-first approach focusing on supply quality before rapid expansion</p>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3 style="color:var(--primary); margin-bottom:20px;">📍 Month 1-2: City Seeding</h3>
+                <ul class="feature-list">
+                    <li>Pick 1-2 launch cities (recommend starting in Telugu states for local market advantage)</li>
+                    <li>Manually onboard 300-500 quality verified listings before public launch</li>
+                    <li>Hire local broker relationship managers in each city</li>
+                    <li>Partner with 3-5 local real estate associations for credibility</li>
+                    <li>Soft launch with invite-only access for early feedback</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3 style="color:var(--secondary); margin-bottom:20px;">🚀 Month 3-4: Public Launch</h3>
+                <ul class="feature-list">
+                    <li>Full mobile app launch on iOS App Store + Google Play</li>
+                    <li>Web platform live with SEO-optimized city and locality pages</li>
+                    <li>Free listings for all owners for first 6 months to build supply</li>
+                    <li>Digital marketing: Google Ads targeting property-related searches</li>
+                    <li>YouTube/Instagram content: property buying guides, Vastu tips</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3 style="color:var(--accent); margin-bottom:20px;">💰 Month 5-6: Revenue Activation</h3>
+                <ul class="feature-list">
+                    <li>Introduce broker subscription plans with competitive pricing</li>
+                    <li>Launch listing boost / featured placement monetization</li>
+                    <li>Activate home loan referral partnerships with 2-3 banks</li>
+                    <li>Onboard first 20-30 vetted service providers (legal/vastu/interior)</li>
+                    <li>Referral program: existing users invite others for platform credits</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3 style="color:#7b1fa2; margin-bottom:20px;">📈 Month 7+: Scale & Expand</h3>
+                <ul class="feature-list">
+                    <li>Expand city-by-city based on organic demand signals</li>
+                    <li>Builder/developer partnerships for new project listings</li>
+                    <li>PR strategy: media coverage in real estate publications</li>
+                    <li>Begin B2B enterprise sales to large real estate firms</li>
+                    <li>Consider Series A fundraising after proving unit economics</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-label">Project Summary</div>
+            <h2 class="section-title">Complete Project Summary</h2>
+            <p class="section-subtitle">Everything you need to know about this platform at a glance</p>
+        </div>
+
+        <table class="summary-table">
+            <tr><td>Platform Type</td><td>Full Property Ecosystem — Marketplace + Service Marketplace + Admin</td></tr>
+            <tr><td>Target Market</td><td>India — Start regional (Telugu states), expand nationally</td></tr>
+            <tr><td>Primary Users</td><td>Buyers, Individual Owners, Brokers, Builders, Service Providers</td></tr>
+            <tr><td>Property Types</td><td>9+ types including Agricultural, Farm Land, Open Plots, Commercial</td></tr>
+            <tr><td>Core Modules</td><td>Marketplace, Leads, Verification, Legal, Loans, Interior, Vastu, Architecture, Admin</td></tr>
+            <tr><td>Key Differentiator</td><td>Only platform covering full lifecycle: Find → Verify → Finance → Design → Build → Manage</td></tr>
+            <tr><td>Recommended Stack</td><td>React Native (Mobile) + Next.js (Web) + Node.js (API) + PostgreSQL + Elasticsearch</td></tr>
+            <tr><td>Phase 1 MVP Timeline</td><td>3–4 months (Core marketplace + Admin panel)</td></tr>
+            <tr><td>Full Platform Timeline</td><td>12–18 months (All 4 phases complete)</td></tr>
+            <tr><td>Revenue Model</td><td>Subscriptions + Listing Boost + Service Commission + Loan Referral + Display Ads</td></tr>
+            <tr><td>Launch Strategy</td><td>1-2 city deep launch → Revenue activation → City-by-city expansion</td></tr>
+            <tr><td>Competitive Edge</td><td>Vastu + Architecture + Construction + Agricultural Land — No competitor covers all</td></tr>
+            <tr><td>Future Expansion</td><td>AI Recommendations + Blockchain Records + NRI Services + Property Management</td></tr>
+            <tr><td>Compliance Requirements</td><td>RERA + IT Act (Data Privacy) + RBI Payments + DSA Registration + GST</td></tr>
+        </table>
+    </div>
+</section>
+
+<!-- VISION -->
+<section class="vision-section">
+    <div class="container">
+        <h2>Our Vision: The Complete Property Ecosystem</h2>
+        <p>A customer should be able to find a property, verify it legally, arrange financing, design and construct it, and manage it — all from a single trusted platform.</p>
+
+        <div class="vision-steps">
+            <div class="vision-step">
+                <div class="vision-step-box">🔍 Discover</div>
+            </div>
+            <div class="vision-arrow">→</div>
+            <div class="vision-step">
+                <div class="vision-step-box">✅ Verify</div>
+            </div>
+            <div class="vision-arrow">→</div>
+            <div class="vision-step">
+                <div class="vision-step-box">🏦 Finance</div>
+            </div>
+            <div class="vision-arrow">→</div>
+            <div class="vision-step">
+                <div class="vision-step-box">🧿 Vastu</div>
+            </div>
+            <div class="vision-arrow">→</div>
+            <div class="vision-step">
+                <div class="vision-step-box">🏗️ Build</div>
+            </div>
+            <div class="vision-arrow">→</div>
+            <div class="vision-step">
+                <div class="vision-step-box">🎨 Design</div>
+            </div>
+            <div class="vision-arrow">→</div>
+            <div class="vision-step">
+                <div class="vision-step-box">🔑 Manage</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <h3>🏠 Real Estate Marketplace Platform</h3>
+    <p>Complete Product Blueprint — Confidential</p>
+    <p style="margin-top:16px; font-size:0.78rem;">Marketplace · Legal Services · Home Loans · Interior Design · Vastu · Architecture · Admin Dashboard</p>
+</footer>
+
+<!-- SCROLL TO TOP -->
+<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+    // Smooth active nav highlight on scroll
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 80;
+            if (window.scrollY >= sectionTop) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.style.background = '';
+            link.style.color = 'rgba(255,255,255,0.8)';
+            if (link.getAttribute('href') === '#' + current) {
+                link.style.background = 'rgba(255,255,255,0.2)';
+                link.style.color = '#fff';
+            }
+        });
+
+        // Show/hide scroll top button
+        const scrollBtn = document.querySelector('.scroll-top');
+        scrollBtn.style.opacity = window.scrollY > 400 ? '1' : '0';
+        scrollBtn.style.pointerEvents = window.scrollY > 400 ? 'all' : 'none';
+    });
+
+    // Animate cards on scroll
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = entry.target.style.transform.replace('translateY(20px)', 'translateY(0)');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.card, .module-card, .role-card, .revenue-card, .future-card').forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        card.style.transition = 'opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease';
+        observer.observe(card);
+    });
+
+    // Scroll top button initial state
+    document.querySelector('.scroll-top').style.opacity = '0';
+    document.querySelector('.scroll-top').style.transition = 'opacity 0.3s, transform 0.3s, background 0.3s';
+</script>
+
+</body>
+</html>
